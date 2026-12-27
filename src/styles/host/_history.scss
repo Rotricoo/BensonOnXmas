@@ -1,0 +1,42 @@
+@use "../variables" as *;
+
+.host-history {
+  &__events {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.7rem;
+    max-height: 22rem;
+    overflow-y: auto;
+
+    li {
+      background: rgba($green, 0.07);
+      border-left: 3px solid $green;
+      border-radius: 0.4rem;
+      padding: 0.65rem 0.85rem;
+    }
+
+    p {
+      margin: 0.25rem 0 0;
+    }
+  }
+}
+
+.host-history__overview {
+  border: 1px solid rgba($green, .25);
+  border-radius: .6rem;
+  padding: .6rem;
+  margin-bottom: .5rem;
+  font-size: .88rem;
+  p { margin: .25rem 0; }
+}
+.host-history__events details { margin-top: .4rem; font-size: .88rem; }
+.host-history__events details summary { cursor: pointer; color: $green-dark; }
+.host-history__events details ul { margin: .3rem 0; padding-left: 1rem; }
+.host-history__events details li { padding: .15rem 0; background: none; border: none; }
+
+.host-history__table { overflow-x: auto; }
+.host-history__table table { border-collapse: collapse; min-width: 100%; text-align: left; }
+.host-history__table th, .host-history__table td { padding: .35rem; border-bottom: 1px solid rgba($green, .18); }
+.host-history__table td { white-space: nowrap; }

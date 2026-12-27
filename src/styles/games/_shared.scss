@@ -1,0 +1,106 @@
+@use "../variables" as *;
+
+.game-show {
+  position: absolute;
+  z-index: 2;
+  inset: 6% 18% 37%;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.7cqw;
+  color: $cream;
+  background: $green-dark;
+  border: 0.45cqw solid $gold;
+  border-radius: 1.5cqw;
+  box-shadow: 0 0.5cqw 1.5cqw rgba($brown, 0.55);
+  padding: 2cqw;
+  text-align: center;
+
+  h2 {
+    font-size: 3.2cqw;
+    line-height: 1.05;
+    margin: 0;
+  }
+
+  p {
+    font-size: 1.45cqw;
+    margin: 0;
+  }
+
+  &__eyebrow {
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $gold;
+  }
+
+  &__timer {
+    font-weight: 900;
+    font-size: 7cqw;
+    line-height: 1;
+    color: $gold;
+  }
+
+  &--roulette {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 1.5cqw;
+
+    h2 {
+      margin: 0.5cqw 0;
+    }
+  }
+}
+
+.game-player {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  margin: 1rem 0;
+  text-align: center;
+  color: $cream;
+  background: $green-dark;
+  border-radius: 1rem;
+
+  h2,
+  p {
+    margin: 0;
+  }
+
+  &__timer {
+    font-size: 4rem;
+    font-weight: 900;
+    line-height: 1;
+    color: $gold;
+  }
+
+  &__form {
+    display: grid;
+    gap: 0.75rem;
+
+    input {
+      color: $brown;
+      width: 100%;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+  }
+
+  .form-error {
+    color: $gold;
+  }
+}
+
+.game-show {
+  transform-origin: 28% 22%;
+  animation: tv-open 420ms ease-out both;
+}
+
+@keyframes tv-open {
+  from { opacity: 0; transform: scale(0.42); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.game-player__warning { color: $red; }
+.game-show__instructions { white-space: pre-line; }

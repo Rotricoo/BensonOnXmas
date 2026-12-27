@@ -1,0 +1,310 @@
+@use "variables" as *;
+
+.finale {
+  position: absolute;
+  z-index: 4;
+  inset: 3%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 1cqw;
+  padding: 2cqw;
+  border: 0.4cqw solid $gold;
+  border-radius: 1.6cqw;
+  color: $cream;
+  background: $green-dark;
+  text-align: center;
+  font-size: 1.1cqw;
+  animation: tv-open 500ms ease-out both;
+
+  h2, h3, p {
+    margin: 0;
+  }
+
+  &__header {
+    display: grid;
+    gap: 0.25cqw;
+
+    h2 {
+      color: $gold;
+      font-size: 3cqw;
+      line-height: 1.1;
+    }
+  }
+
+  &__columns {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 1.5cqw;
+    min-height: 0;
+    text-align: left;
+
+    section {
+      min-width: 0;
+      padding: 1cqw;
+      background: rgba($cream, 0.07);
+      border-radius: 0.6cqw;
+    }
+
+    h3 {
+      font-size: 1.35cqw;
+      color: $gold;
+      margin-bottom: 0.35cqw;
+    }
+  }
+
+  &__champions {
+    font-weight: 800;
+    color: $gold;
+    padding-bottom: 0.35cqw;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+
+    th, td {
+      padding: 0.28cqw;
+      border-bottom: 1px solid rgba($cream, 0.16);
+      line-height: 1.25;
+    }
+
+    td:first-child {
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    img {
+      display: inline-block;
+      vertical-align: middle;
+      width: 1.6cqw;
+      height: 1.6cqw;
+      margin-right: 0.35cqw;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+  }
+
+  &__results {
+    list-style-position: inside;
+    padding: 0;
+    margin: 0 0 0.75cqw;
+
+    li {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      border-bottom: 1px solid rgba($cream, 0.16);
+    }
+  }
+
+  &__history {
+    display: grid;
+    gap: 0.1cqw;
+
+    p {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.2cqw;
+      line-height: 1.2;
+      font-size: 0.95cqw;
+    }
+  }
+
+  &__finalists {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6cqw;
+
+    span {
+      color: $brown;
+      background: $gold;
+      border-radius: 0.5cqw;
+      padding: 0.5cqw 0.8cqw;
+      font-weight: 800;
+    }
+  }
+
+  footer {
+    color: $gold;
+    font-size: 1.45cqw;
+    font-weight: 800;
+  }
+}
+
+.bonus-intro {
+  inset-inline: 12%;
+  padding: 1.1cqw 2cqw;
+  overflow-y: auto;
+  align-content: safe center;
+
+  h2 {
+    font-size: 2.9cqw;
+  }
+
+  p {
+    max-width: 92%;
+  }
+
+  .finale__finalists {
+    font-size: 1.35cqw;
+    overflow-wrap: anywhere;
+  }
+}
+
+.finale--celebration {
+  grid-template-rows: auto auto 1fr auto;
+  gap: 0.7cqw;
+  background:
+    radial-gradient(circle at 10% 10%, rgba($gold, 0.22), transparent 25%),
+    radial-gradient(circle at 90% 90%, rgba($red, 0.24), transparent 28%),
+    linear-gradient(150deg, $green-dark, #102c22);
+  border: 0.45cqw solid $gold;
+
+  .finale__brand {
+    font-size: 1.25cqw;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: $gold;
+    font-weight: 800;
+  }
+
+  .finale__header h2 {
+    font-size: 4.5cqw;
+    line-height: 1;
+    color: $cream;
+    text-shadow: 0 0.25cqw $red, 0 0.45cqw #572428;
+  }
+
+  .finale__header > p:last-child {
+    font-size: 1.35cqw;
+  }
+
+  .finale__champion-banner {
+    display: grid;
+    gap: 0.2cqw;
+    justify-items: center;
+    color: $gold;
+
+    strong {
+      font-size: 2.1cqw;
+      line-height: 1.15;
+    }
+
+    span {
+      font-size: 1.2cqw;
+    }
+  }
+
+  .finale__cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9cqw, 1fr));
+    gap: 0.6cqw;
+    align-content: center;
+  }
+
+  .finale__card {
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    gap: 0.25cqw;
+    padding: 0.65cqw 0.35cqw;
+    border: 0.12cqw solid rgba($cream, 0.28);
+    background: rgba($cream, 0.08);
+    border-radius: 0.75cqw;
+    font-size: 1.12cqw;
+    overflow-wrap: anywhere;
+
+    &--champion {
+      border-color: $gold;
+      background: rgba($gold, 0.13);
+    }
+
+    strong {
+      font-size: 1.35cqw;
+      max-width: 100%;
+    }
+  }
+
+  .finale__portrait {
+    width: 6cqw;
+    max-width: 95%;
+    aspect-ratio: 1145 / 1374;
+  }
+
+  .finale__card-stars {
+    color: $gold;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    font-size: 1.3cqw;
+  }
+
+  .finale__card-gift {
+    color: $brown;
+    background: $cream;
+    padding: 0.2cqw 0.45cqw;
+    border-radius: 0.35cqw;
+    font-weight: 800;
+    font-size: 1cqw;
+
+    &--extra {
+      background: $gold;
+    }
+  }
+}
+
+.finale--celebration {
+  padding: 1.25cqw 1.8cqw;
+  gap: .7cqw;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  .finale__header { gap: .2cqw; }
+  .finale__header h2 { font-size: 3.6cqw; }
+  .finale__header > p:last-child { font-size: 1.18cqw; }
+  .finale__brand { font-size: .95cqw; }
+  .finale__champion-banner { gap: .15cqw; }
+  .finale__champion-banner strong { font-size: 1.7cqw; }
+  .finale__champion-banner span { font-size: 1.05cqw; }
+  .finale__ranking { display: grid; min-height: 0; align-content: center; gap: 1.05cqw; }
+  .finale__winners, .finale__cards { display: flex; width: 100%; justify-content: center; align-items: stretch; gap: .55cqw; flex-wrap: wrap; }
+  .finale__card { width: 9.7cqw; max-width: 100%; padding: .48cqw .35cqw; gap: .25cqw; align-content: center; min-width: 0; }
+  .finale__winners .finale__card { width: auto; min-width: 11cqw; max-width: 27cqw; flex: 0 1 23cqw; display: flex; align-items: center; justify-content: center; padding: .7cqw; gap: .55cqw; }
+  .finale__winners:has(> :nth-child(4)) .finale__card { flex: 0 1 14cqw; }
+  .finale__winners .finale__portrait { width: 7cqw; flex: 0 0 7cqw; }
+  .finale__winners:has(> :nth-child(4)) .finale__portrait { width: 4.3cqw; flex-basis: 4.3cqw; }
+  .finale__cards .finale__portrait { width: 4.5cqw; }
+  .finale__cards:not(:has(> :nth-child(4))) .finale__card { width: 14cqw; }
+  .finale__cards:not(:has(> :nth-child(4))) .finale__portrait { width: 5.5cqw; }
+  .finale__card-info { display: grid; justify-items: center; gap: .2cqw; min-width: 0; line-height: 1.2; }
+  .finale__card-info strong { font-size: 1.18cqw; overflow-wrap: anywhere; }
+  .finale__card-stars { font-size: 1.15cqw; line-height: 1.25; }
+  .finale__card-gifts { display: flex; flex-wrap: wrap; gap: .2cqw; justify-content: center; }
+  .finale__card-gift { font-size: .92cqw; padding: .16cqw .32cqw; line-height: 1.2; overflow-wrap: anywhere; }
+  footer { font-size: 1.25cqw; line-height: 1.25; padding-top: .4cqw; }
+}
+
+.special-gift {
+  display: grid;
+  justify-items: center;
+  gap: 0.45cqw;
+  max-width: 100%;
+  padding-bottom: 0.7cqw;
+  border-bottom: 1px solid rgba($gold, 0.4);
+  overflow-wrap: anywhere;
+
+  &__headline {
+    color: $gold;
+    animation: special-gift-glitch 470ms steps(1, end) both;
+
+    strong {
+      font-size: 2.3cqw;
+      text-transform: uppercase;
+    }
+  }
+}
+
+@keyframes special-gift-glitch {
+  12% { transform: translateX(-0.47cqw); text-shadow: 0.27cqw 0 $red; }
+  30% { transform: translateX(0.34cqw); text-shadow: -0.24cqw 0 $cream; }
+  50% { transform: translateX(-0.16cqw); }
+  68%, 100% { transform: none; text-shadow: none; }
+}

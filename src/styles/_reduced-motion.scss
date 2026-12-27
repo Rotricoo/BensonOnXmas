@@ -1,0 +1,45 @@
+@media (prefers-reduced-motion: reduce) {
+  .show__attention,
+  .lounge__player {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roulette-wheel__disc--spinning {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bomb-player__symbol--live,
+  .bomb-show__symbol--live {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lounge__lights span,
+  .game-show {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finale {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emergency-letter__pages { display: block; }
+  .emergency-letter__page--mission { margin-top: 0.8em; }
+
+  .emergency-letter__page,
+  .emergency-letter__line,
+  .emergency-letter__punchline,
+  .emergency-letter__closing,
+  .special-gift__headline {
+    animation: none;
+  }
+}

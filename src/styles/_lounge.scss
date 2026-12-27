@@ -1,0 +1,243 @@
+@use "variables" as *;
+
+.lounge {
+  position: relative;
+  width: min(100vw, calc(100svh * 1672 / 941));
+  aspect-ratio: 1672 / 941;
+  container-type: inline-size;
+  overflow: hidden;
+
+  &__background {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__television {
+    position: absolute;
+    top: 11.6%;
+    left: 24.8%;
+    width: 23.6%;
+    height: 19.2%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    color: $cream;
+    padding: 0.9cqw;
+
+    h1 {
+      font-size: 2.1cqw;
+      line-height: 1.05;
+      margin: 0 0 0.5cqw;
+    }
+
+    p {
+      font-size: 1.15cqw;
+      margin: 0;
+    }
+  }
+
+  &__frame {
+    position: absolute;
+    left: 54.8%;
+    top: 12.5%;
+    width: 9.3%;
+    height: 14.4%;
+    display: grid;
+    place-items: center;
+    color: $brown;
+    font-size: 1.2cqw;
+
+    a {
+      display: block;
+      width: 85%;
+      aspect-ratio: 1;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__players {
+    position: absolute;
+    inset: auto 4% 10%;
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    gap: 0.8cqw;
+  }
+
+  &__player {
+    width: 8.2%;
+    min-width: 0;
+    display: grid;
+    justify-items: center;
+    color: $cream;
+    animation: player-arrive 350ms ease-out;
+
+    span {
+      font-weight: 800;
+      font-size: 1.05cqw;
+      overflow-wrap: anywhere;
+      padding: 0.2cqw 0.5cqw;
+      border-radius: 0.4cqw;
+      background: $green-dark;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    &--host {
+      width: 10%;
+    }
+  }
+
+  &__notice {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: 0;
+    background: rgba($brown, 0.85);
+    color: $cream;
+    text-align: center;
+    font-size: 1.1cqw;
+  }
+}
+
+@keyframes player-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lounge__frame span {
+  text-align: center;
+  font-weight: 700;
+}
+
+.lounge__player .lounge__gift {
+  color: $brown;
+  background: $gold;
+  margin-top: 0.2cqw;
+}
+
+.gift-pile {
+  position: absolute;
+  right: 3%;
+  bottom: 37%;
+  width: 19%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: center;
+  gap: 0.45cqw;
+
+  &__box {
+    --gift-color: #a94545;
+    --ribbon-color: #f4c45e;
+    position: relative;
+    isolation: isolate;
+    width: 3.05cqw;
+    height: 2.5cqw;
+    background: var(--gift-color);
+    border: 0.17cqw solid $brown;
+    border-radius: 0.25cqw;
+    box-shadow:
+      inset 0 -0.4cqw rgba($brown, 0.16),
+      0 0.2cqw 0.2cqw rgba($brown, 0.3);
+    display: grid;
+    place-items: center;
+    font-size: 1.05cqw;
+    font-weight: 800;
+    color: $brown;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0 42%;
+      background: var(--ribbon-color);
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 15% 0 auto;
+      height: 0.4cqw;
+      background: var(--ribbon-color);
+      border-radius: 0.08cqw;
+    }
+
+    span {
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      min-width: 1.25cqw;
+      min-height: 1.25cqw;
+      padding: 0 0.12cqw;
+      background: $cream;
+      border-radius: 0.2cqw;
+    }
+
+    &--2 {
+      --gift-color: #236c4d;
+      --ribbon-color: #f5d9a8;
+      height: 3cqw;
+    }
+
+    &--3 {
+      --gift-color: #ebac62;
+      --ribbon-color: #ad3147;
+    }
+
+    &--4 {
+      --gift-color: #d85f80;
+      --ribbon-color: #ffdf84;
+      height: 2.8cqw;
+    }
+  }
+}
+
+.lounge__stars {
+  color: $gold;
+  white-space: nowrap;
+}
+
+.lounge__lights {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  span {
+    position: absolute;
+    left: var(--light-x);
+    top: var(--light-y);
+    width: 0.8cqw;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff4a0;
+    box-shadow: 0 0 0.8cqw 0.32cqw #ffe27b;
+    animation: lounge-twinkle 2.4s ease-in-out infinite;
+    animation-delay: var(--light-delay);
+  }
+}
+
+@keyframes lounge-twinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.85; }
+}
+
+.lounge__player .lounge__bonus-stars {
+  color: $gold;
+  font-size: 0.85cqw;
+}

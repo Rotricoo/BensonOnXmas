@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { PresentationContent } from "../components/PresentationContent";
-import { GiftHostControls } from "../components/GiftHostControls";
+import { PresentationContent } from "../components/presentation/PresentationContent";
+import { GiftHostControls } from "../components/host/GiftHostControls";
 import { useRoom } from "../hooks/useRoom";
 import { useShowSound } from "../hooks/useShowSound";
 import { useGameClock } from "../hooks/useGameClock";

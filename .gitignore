@@ -24,10 +24,8 @@ dist-ssr
 *.sw?
 
 # Local environment
-.env
-.env.*
+.env*
 !.env.example
 
 # Vercel local project configuration
 .vercel
-.env*

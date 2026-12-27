@@ -1,0 +1,40 @@
+@use "../variables" as *;
+
+.santa-player {
+  &__buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  &__button {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 0.3rem;
+    min-height: 6rem;
+    touch-action: manipulation;
+
+    span {
+      font-size: 2.5rem;
+      line-height: 1.1;
+    }
+
+    &--selected {
+      background: $gold;
+      color: $brown;
+    }
+  }
+}
+
+.santa-show__symbol {
+  font-size: 6cqw;
+  line-height: 1.1;
+}
+
+.santa-show__waiting { font-weight: 700; color: $gold; }
+.santa-show__timing, .santa-player__timing { display: flex; gap: .8em; align-items: center; justify-content: center; }
+.santa-show__timing { font-size: 1.3cqw; color: $gold; }
+.santa-show__timing span, .santa-player__timing span { font-variant-numeric: tabular-nums; font-weight: 800; }
+.santa-player__timing { padding: .55rem .7rem; border-radius: .5rem; background: rgba($cream, .1); font-size: .9rem; }
+.santa-player__timing--active { background: $gold; color: $green-dark; font-weight: 800; }

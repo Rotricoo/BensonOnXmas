@@ -1,0 +1,79 @@
+@use "../variables" as *;
+
+.bomb-player {
+  &__symbol {
+    display: block;
+    font-size: 4.5rem;
+    line-height: 1.2;
+  }
+
+  &__targets {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+
+    button {
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      gap: 0.4rem;
+      min-height: 4rem;
+      overflow-wrap: anywhere;
+      touch-action: manipulation;
+    }
+
+    img {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+  }
+}
+
+.bomb-show {
+  &__symbol {
+    display: block;
+    font-size: 6cqw;
+    line-height: 1.1;
+  }
+
+  &__players {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.45cqw;
+  }
+
+  &__player {
+    padding: 0.3cqw 0.65cqw;
+    background: rgba($cream, 0.12);
+    border-radius: 0.35cqw;
+    font-size: 1.25cqw;
+
+    &--holder {
+      background: $gold;
+      color: $brown;
+      font-weight: 800;
+    }
+
+    &--out {
+      opacity: 0.55;
+      text-decoration: line-through;
+    }
+  }
+}
+
+.bomb-player__symbol--live,
+.bomb-show__symbol--live {
+  animation: bomb-pulse 0.65s ease-in-out infinite alternate;
+}
+
+@keyframes bomb-pulse {
+  from {
+    transform: scale(0.94) rotate(-5deg);
+  }
+  to {
+    transform: scale(1.08) rotate(5deg);
+  }
+}

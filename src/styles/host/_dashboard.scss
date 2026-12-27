@@ -1,0 +1,179 @@
+@use "../variables" as *;
+
+.host-dashboard {
+  &__selfie {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+
+    .character {
+      width: 7rem;
+      flex: none;
+    }
+  }
+
+  .gift-controls {
+    border: 0;
+    padding: 0;
+
+    h2 {
+      font-size: 1.5rem;
+    }
+
+    p, label {
+      font-size: 1rem;
+    }
+
+    button {
+      min-height: 2.75rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 0.5rem;
+      border: 1px solid $green;
+      background: $green;
+      color: $cream;
+
+      &:disabled {
+        opacity: 0.5;
+      }
+    }
+  }
+}
+
+.host-dashboard__private {
+  border: 1px dashed $green;
+  border-radius: 0.75rem;
+  padding: 1rem;
+
+  legend {
+    font-weight: 700;
+    color: $green;
+  }
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0;
+  }
+
+  input {
+    accent-color: $green;
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+}
+
+.host-dashboard {
+  width: min(100% - 2rem, 78rem);
+
+  &__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  &__monitor {
+    position: sticky;
+    top: 1rem;
+    display: grid;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  &__monitor-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+
+    h2 {
+      margin: 0;
+    }
+  }
+
+  &__live {
+    color: $green;
+    font-weight: 800;
+    font-size: 0.8rem;
+  }
+
+  &__actions > .panel__section:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+@media (max-width: 800px) {
+  .host-dashboard {
+    &__layout {
+      grid-template-columns: 1fr;
+    }
+
+    &__monitor {
+      position: static;
+    }
+  }
+}
+
+.host-dashboard {
+  &__reset {
+    border-top-color: rgba($red, 0.3);
+
+    p {
+      margin-bottom: 0.75rem;
+    }
+  }
+
+  &__reset-dialog {
+    width: min(100% - 2rem, 30rem);
+    padding: 1.5rem;
+    border: 2px solid $red;
+    border-radius: 1rem;
+    color: $brown;
+    background: $cream;
+
+    &::backdrop {
+      background: rgba($green-dark, 0.72);
+    }
+  }
+}
+
+.host-dashboard__reset-all {
+  margin-left: 0.6rem;
+  color: $red;
+  border-color: $red;
+}
+
+.host-dashboard {
+  padding-block: 1rem;
+  width: min(100% - 2rem, 90rem);
+
+  > h1 { font-size: clamp(2rem, 3vw, 3rem); margin-bottom: 0.3rem; }
+  &__monitor-header > h2, &__actions > .panel__section > h2 { font-size: 1.25rem; margin-bottom: 0.55rem; }
+  .panel__back, .panel__eyebrow { margin-bottom: 0.35rem; }
+  .panel__section { margin-top: 0.65rem; padding-top: 0.65rem; }
+  .panel__note { margin-bottom: 0.5rem; }
+  &__utilities { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.75rem; }
+  &__utility { border: 1px solid rgba($green, .32); border-radius: .6rem; padding: .5rem .75rem; }
+  &__utility > summary { font-weight: 700; cursor: pointer; }
+  &__utility .panel__actions { margin-top: .6rem; }
+  &__private { padding: .5rem .7rem; margin: .4rem 0; }
+  &__private label { display: inline-flex; margin-right: .75rem; }
+  .gift-controls > button + button { margin-left: .5rem; }
+}
+
+@media (min-width: 900px) and (min-height: 640px) {
+  .host-dashboard {
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    &__layout { flex: 1; min-height: 0; align-items: stretch; }
+    &__monitor { position: static; align-content: start; overflow-y: auto; }
+    &__actions { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+    &__actions > .panel__section:not(.host-history) { flex-shrink: 0; max-height: 33vh; overflow: auto; }
+    .host-history { flex: 1; min-height: 0; overflow: auto; }
+    .host-history__events { max-height: none; overflow: visible; }
+  }
+}

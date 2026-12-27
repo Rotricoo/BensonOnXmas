@@ -1,0 +1,81 @@
+@use "../variables" as *;
+
+.roulette-wheel {
+  position: relative;
+  width: 25cqw;
+  aspect-ratio: 1;
+
+  &__pointer {
+    position: absolute;
+    top: -0.25cqw;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    width: 2.2cqw;
+    height: 2.5cqw;
+    background: $gold;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    filter: drop-shadow(0 0.12cqw 0.15cqw rgba($brown, 0.8));
+  }
+
+  &__disc {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 0.6cqw solid $cream;
+    background: conic-gradient(
+      #a94343 0deg 60deg,
+      #317d51 60deg 120deg,
+      #c0893c 120deg 180deg,
+      #734a86 180deg 240deg,
+      #a94343 240deg 300deg,
+      #317d51 300deg 360deg
+    );
+    transform: rotate(var(--wheel-rotation));
+  }
+
+  &__disc--spinning {
+    animation: roulette-spin 2.9s cubic-bezier(0.12, 0.65, 0.25, 1) forwards;
+    animation-delay: var(--wheel-delay, 0ms);
+  }
+
+  &__label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 7cqw;
+    font-size: 1.1cqw;
+    font-weight: 800;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+    display: grid;
+    justify-items: center;
+    gap: 0.1cqw;
+    transform: translate(-50%, -50%) rotate(var(--segment-angle)) translateY(-7.1cqw) rotate(-90deg);
+    text-shadow: 0 0.12cqw 0.12cqw $brown;
+
+    &--locked {
+      opacity: 0.55;
+    }
+  }
+}
+
+@keyframes roulette-spin {
+  from {
+    transform: rotate(var(--wheel-start, 0deg));
+  }
+  to {
+    transform: rotate(var(--wheel-rotation));
+  }
+}
+
+.roulette-wheel__label--played {
+  text-decoration: line-through;
+  opacity: 0.75;
+}
+
+.game-show__reroll {
+  color: $gold;
+  font-weight: 700;
+}

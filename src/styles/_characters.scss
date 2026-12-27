@@ -1,0 +1,142 @@
+@use "variables" as *;
+
+.character {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1145 / 1374;
+
+  &__face {
+    position: absolute;
+    top: var(--face-y, 38%);
+    left: var(--face-x, 47%);
+    transform: translate(-50%, -50%);
+    width: var(--face-width, 49%);
+    height: var(--face-height, 36%);
+    border-radius: 46%;
+    overflow: hidden;
+
+    img,
+    video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    video {
+      transform: scaleX(-1);
+    }
+  }
+
+  &--mrs-claus,
+  &--elf {
+    --face-x: 47.5%;
+    --face-y: 38.2%;
+    --face-width: 49%;
+    --face-height: 37%;
+  }
+
+  &--gingerbread,
+  &--monster {
+    --face-y: 38.5%;
+    --face-width: 49%;
+    --face-height: 36%;
+  }
+
+  &__body {
+    position: relative;
+    display: block;
+    width: 100%;
+  }
+}
+
+.player-profile {
+  display: grid;
+  gap: 1rem;
+
+  &__preview {
+    background: $green-dark;
+    color: $cream;
+    border-radius: 1rem;
+    padding: 1rem;
+    text-align: center;
+
+    .character {
+      width: min(65%, 14rem);
+      margin: auto;
+    }
+
+    p {
+      overflow-wrap: anywhere;
+    }
+
+    strong {
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &__options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+    gap: 0.5rem;
+    border: 0;
+    padding: 0;
+
+    legend {
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+  }
+
+  &__option {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.75rem;
+    border: 1px solid rgba($brown, 0.3);
+    border-radius: 0.5rem;
+    cursor: pointer;
+
+    &:has(input:checked) {
+      background: $green;
+      color: white;
+    }
+  }
+
+  &__field {
+    display: grid;
+    gap: 0.4rem;
+    font-weight: 700;
+
+    input {
+      min-width: 0;
+      border: 1px solid rgba($brown, 0.4);
+      border-radius: 0.5rem;
+      padding: 0.75rem;
+      background: white;
+    }
+  }
+}
+
+.selfie-camera {
+  background: $green-dark;
+  color: $cream;
+  border-radius: 1rem;
+  padding: 1rem;
+  text-align: center;
+
+  .character {
+    width: min(100%, 22rem);
+    margin: auto;
+  }
+
+  .panel__actions {
+    justify-content: center;
+    margin-top: 1rem;
+  }
+
+  .button--secondary {
+    color: $cream;
+    border-color: $cream;
+  }
+}

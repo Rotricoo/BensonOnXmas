@@ -1,0 +1,156 @@
+@use "../variables" as *;
+
+.gift-catch {
+  gap: 0.65rem;
+
+  &__status {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-weight: 700;
+
+    span {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    strong {
+      color: $gold;
+      font-size: 1.8rem;
+      line-height: 1;
+    }
+  }
+
+  &__field {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    height: min(57svh, 30rem);
+    min-height: 15rem;
+    overflow: hidden;
+    border: 2px solid rgba($cream, 0.4);
+    border-radius: 0.8rem;
+    background: linear-gradient(#1f674c, #112f25);
+    touch-action: none;
+  }
+
+  &__item {
+    position: absolute;
+    top: 0;
+    left: var(--gift-lane);
+    display: grid;
+    place-items: center;
+    gap: 0.15rem;
+    width: min(23%, 4.25rem);
+    aspect-ratio: 1;
+    border: 2px solid $cream;
+    border-radius: 0.7rem;
+    padding: 0.3rem;
+    color: $brown;
+    background: #f0d8ab;
+    box-shadow: 0 0.15rem 0.4rem rgba($brown, 0.5);
+    cursor: pointer;
+    touch-action: none;
+    animation: gift-fall var(--gift-duration) linear forwards;
+    animation-delay: var(--gift-delay);
+    user-select: none;
+    -webkit-touch-callout: none;
+
+    span,
+    small {
+      pointer-events: none;
+    }
+
+    span {
+      font-size: 1.8rem;
+      line-height: 1;
+    }
+
+    small {
+      font-size: 0.75rem;
+      line-height: 1;
+      font-weight: 800;
+    }
+
+    &--gold {
+      background: $gold;
+      border-color: #fff0a6;
+    }
+
+    &--coal {
+      background: #5b4e4f;
+      border-color: #d9c9b0;
+      color: $cream;
+    }
+  }
+
+  &__message {
+    font-size: 1.7rem;
+    color: $cream;
+  }
+
+  &__legend {
+    font-size: 0.9rem;
+  }
+}
+
+.gift-catch-show {
+  gap: 0.4cqw;
+
+  &__scores {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4cqw 0.8cqw;
+    width: min(100%, 34cqw);
+  }
+
+  &__score--eliminated {
+    opacity: 0.55;
+    text-decoration: line-through;
+  }
+
+  &__score {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.6cqw;
+    padding: 0.3cqw 0.7cqw;
+    background: rgba($cream, 0.13);
+    border-radius: 0.4cqw;
+    font-size: 1.2cqw;
+    min-width: 0;
+
+    span {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    strong {
+      color: $gold;
+    }
+  }
+}
+
+@keyframes gift-fall {
+  from {
+    top: 0;
+    transform: translate(-50%, -100%);
+  }
+
+  to {
+    top: 100%;
+    transform: translate(-50%, 0);
+  }
+}
+
+.gift-catch__item {
+  width: min(calc(20% * var(--gift-size, 1)), calc(4.25rem * var(--gift-size, 1)));
+  min-width: 44px;
+
+  span {
+    font-size: clamp(1.2rem, calc(1.8rem * var(--gift-size, 1)), 2.1rem);
+  }
+}
