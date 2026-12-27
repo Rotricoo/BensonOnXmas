@@ -1,4 +1,4 @@
-# 🎄 Benson ON Xmas
+# Ho-ho-ho 🎄 Benson ON Xmas
 
 **An interactive, real-time Christmas party game. One shared TV, phones as controllers and real presents at stake.**
 
