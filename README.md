@@ -1,4 +1,4 @@
-# Ho-ho-ho 🎄 Benson ON Xmas
+# Ho-ho-ho 🎄 Benson ON Xmas 🎄
 
 **An interactive, real-time Christmas party game. One shared TV, phones as controllers and real presents at stake.**
 
@@ -26,23 +26,23 @@ The demo uses its own Supabase room and the same authoritative scoring and gift 
 
 | | Feature |
 | --- | --- |
-| 📺 **Shared TV** | Animated story introduction, illustrated Christmas lounge, live characters, game roulette, scores and final celebration. |
-| 📱 **Mobile controllers** | QR-code entry, anonymous sessions, custom festive characters and interactive minigames on each player's phone. |
-| 🎁 **Gift missions** | Every participant receives a numbered provisional gift; winners can activate missions to swap, inspect or protect presents. |
-| ⭐ **Competitive finale** | Wins earn stars. If gifts remain, qualifying players compete again for the extras. |
-| 🎛️ **Host dashboard** | A private control panel with a live TV preview, game history, gift assignments, connection latency, player recovery and reset controls. |
-| 🔄 **Real-time multiplayer** | Shared game state and server-side scoring help keep the TV and mobile controllers in sync. |
+| **Shared TV** | Animated story introduction, illustrated Christmas lounge, live characters, game roulette, scores and final celebration. |
+| **Mobile controllers** | QR-code entry, anonymous sessions, custom festive characters and interactive minigames on each player's phone. |
+| **Gift missions** | Every participant receives a numbered provisional gift; winners can activate missions to swap, inspect or protect presents. |
+| **Competitive finale** | Wins earn stars. If gifts remain, qualifying players compete again for the extras. |
+| **Host dashboard** | A private control panel with a live TV preview, game history, gift assignments, connection latency, player recovery and reset controls. |
+| **Real-time multiplayer** | Shared game state and server-side scoring help keep the TV and mobile controllers in sync. |
 
 ### Six minigames
 
 | Minigame | Challenge |
 | --- | --- |
-| 🔢 Mystery Number | Guess the secret number. The closest guess wins, with response time breaking ties. |
-| 🧠 Christmas Memory | Memorize a growing sequence of Christmas symbols and reproduce it on your phone. |
-| 🎁 Gift Catch | Collect falling presents for points and avoid coal. The highest accumulated score wins. |
-| 💣 Pass the Bomb | Pass the bomb to another active player before its secret fuse runs out. |
-| 🎅 Santa Says | Follow the matching command only when Santa says it. |
-| ❓ Christmas Quiz | Answer eight questions across Christmas, pop culture, Australia and Brazil. |
+| Mystery Number | Guess the secret number. The closest guess wins, with response time breaking ties. |
+| Christmas Memory | Memorize a growing sequence of Christmas symbols and reproduce it on your phone. |
+| Gift Catch | Collect falling presents for points and avoid coal. The highest accumulated score wins. |
+| Pass the Bomb | Pass the bomb to another active player before its secret fuse runs out. |
+| Santa Says | Follow the matching command only when Santa says it. |
+| Christmas Quiz | Answer eight questions across Christmas, pop culture, Australia and Brazil. |
 
 The game supports 2–9 guests, a configurable number of physical gifts, six gift missions and a possible second, more challenging round for extra presents. Read the [complete game rules](docs/game-rules.md) for more information.
 
