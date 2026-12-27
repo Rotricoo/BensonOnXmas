@@ -25,7 +25,7 @@ export function FinaleShow({ players, gameState, giftState }: FinaleShowProps) {
     return (
       <article className={`finale__card${champions.some((champion) => champion.id === player.id) ? " finale__card--champion" : ""}`} key={player.id}>
         <div className="finale__portrait">
-          <Character character={getPlayerCharacter(player.character_id)} photo={player.photo} />
+          <Character character={getPlayerCharacter(player.character_id)} photo={player.photo} illustrated={player.illustrated_avatar} />
         </div>
         <div className="finale__card-info">
           <strong>

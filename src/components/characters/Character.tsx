@@ -5,14 +5,15 @@ type CharacterProps = {
   character: CharacterDefinition
   photo?: string
   face?: ReactNode
+  illustrated?: boolean
 }
 
-export function Character({ character, photo, face }: CharacterProps) {
+export function Character({ character, photo, face, illustrated }: CharacterProps) {
   return (
     <div className={`character character--${character.id}`}>
-      {(photo || face) && (
+      {(photo || face || illustrated) && (
         <div className="character__face">
-          {face ?? <img src={photo} alt="" />}
+          {face ?? (photo ? <img src={photo} alt="" /> : <div className="character__illustrated-face" aria-hidden="true"><i /><i /><b /></div>)}
         </div>
       )}
       <img className="character__body" src={character.image} alt={character.name} />

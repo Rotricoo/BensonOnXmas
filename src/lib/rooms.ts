@@ -14,6 +14,7 @@ export type Room = {
   gift_count: number
   round_count: number
   stage: Stage
+  demo_mode?: boolean
   host_photo?: string | null
   finale_status?: 'bonus' | 'completed' | null
 }
@@ -21,7 +22,9 @@ export type Room = {
 export type Player = {
   id: string
   room_id: string
-  user_id: string
+  user_id: string | null
+  is_bot?: boolean
+  illustrated_avatar?: boolean
   name: string
   character_id: PlayerCharacterId
   victory_phrase: string
@@ -151,7 +154,7 @@ export async function recoverPlayer(token: string): Promise<string> {
 export async function getLatestHostRoom(): Promise<Room | null> {
   const userId = await getUserId()
   const { data, error } = await requireSupabase()
-    .from('rooms').select('*').eq('host_id', userId)
+    .from('rooms').select('*').eq('host_id', userId).eq('demo_mode', false)
     .order('created_at', { ascending: false }).limit(1).maybeSingle()
   if (error) throw error
   return data as Room | null

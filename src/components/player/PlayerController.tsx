@@ -4,6 +4,7 @@ import { GamePlayer } from '../games/GamePlayer'
 import { RewardChoice } from './RewardChoice'
 import { getPlayerCharacter } from '../../data/characters'
 import { useRoom } from '../../hooks/useRoom'
+import type { RoomState } from '../../hooks/useRoom'
 import { useGameClock } from '../../hooks/useGameClock'
 import { chooseBonusGift, isActiveReward, rewards } from '../../lib/gifts'
 import { errorMessage } from '../../lib/supabase'
@@ -16,6 +17,16 @@ type PlayerControllerProps = {
 
 export function PlayerController({ code, player }: PlayerControllerProps) {
   const { state, error, refreshRoom } = useRoom(code)
+  return <main><PlayerControllerContent code={code} player={player} state={state} error={error} refreshRoom={refreshRoom} /></main>
+}
+
+type PlayerControllerContentProps = PlayerControllerProps & {
+  state?: RoomState
+  error: string
+  refreshRoom: () => Promise<void>
+}
+
+export function PlayerControllerContent({ code, player, state, error, refreshRoom }: PlayerControllerContentProps) {
   const [choosing, setChoosing] = useState(false)
   const [choiceError, setChoiceError] = useState('')
   const gift = state?.giftState.gifts.find((item) => item.owner_player_id === player.id)
@@ -48,9 +59,9 @@ export function PlayerController({ code, player }: PlayerControllerProps) {
   }
 
   return (
-    <main className="panel panel--player player-controller">
+    <div className="panel panel--player player-controller">
       <header className="player-controller__identity">
-        <Character character={getPlayerCharacter(player.character_id)} photo={player.photo} />
+        <Character character={getPlayerCharacter(player.character_id)} photo={player.photo} illustrated={player.illustrated_avatar} />
         <div><h1>{player.name} {wins > 0 && <span className="player-stars" aria-label={`${wins} vitórias`}>{'★'.repeat(wins)}</span>}</h1>
           {gift && <p>Gift {gift.number}{gift.shielded ? ' · Shield' : ''}</p>}
         </div>
@@ -60,7 +71,7 @@ export function PlayerController({ code, player }: PlayerControllerProps) {
           <h2>Vocês salvaram o Natal! 🎄</h2>
           <p>{gift ? `Seu presente: Gift ${gift.number}` : 'O host entregará seu presente.'}</p>
           {bonusGifts.length > 0 && <p>Extras: {bonusGifts.map((item) => `Gift ${item.number}`).join(', ')}</p>}
-          <p>{wins} ★ · {gameState?.bonus_wins?.[player.id] ?? 0} vitórias na disputa extra</p>
+          <p>{wins} ★{!state?.room.demo_mode && <> · {gameState?.bonus_wins?.[player.id] ?? 0} vitórias na disputa extra</>}</p>
         </section>
       )}
       {bonusChoice && <section className="game-player">
@@ -92,7 +103,7 @@ export function PlayerController({ code, player }: PlayerControllerProps) {
               <p>Seu presente</p>
               <strong>Gift {gift.number}</strong>
               {gift.shielded && <p>Protegido por Christmas Shield</p>}
-              <p>Este é seu Gift provisório. Vença minigames para ganhar estrelas e missões de presente; siga as instruções na TV.</p>
+              <p>{state?.room.demo_mode ? "Vença o minigame para ganhar uma estrela e a chance de trocar seu Gift virtual." : "Este é seu Gift provisório. Vença minigames para ganhar estrelas e missões de presente; siga as instruções na TV."}</p>
             </section>
           )}
           {isActiveReward(reward) && state && (
@@ -120,9 +131,9 @@ export function PlayerController({ code, player }: PlayerControllerProps) {
         <section className="game-player">
           <p role="alert">{error}</p>
           <button className="button" type="button" onClick={() => window.location.reload()}>Reconectar</button>
-          <p>Se perdeu sua sessão, peça ao host um link de recuperação.</p>
+          {!state?.room.demo_mode && <p>Se perdeu sua sessão, peça ao host um link de recuperação.</p>}
         </section>
       )}
-    </main>
+    </div>
   )
 }

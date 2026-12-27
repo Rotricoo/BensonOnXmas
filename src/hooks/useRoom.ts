@@ -7,7 +7,7 @@ import { errorMessage, getUserId, requireSupabase } from '../lib/supabase'
 
 type RoomView = 'dashboard' | 'tv' | 'player'
 
-type RoomState = {
+export type RoomState = {
   room: Room
   players: Player[]
   giftState: GiftState
@@ -32,6 +32,7 @@ function isSpectating(state: RoomState, userId: string, view: RoomView) {
 function pollDelay(state: RoomState | undefined, userId: string, view: RoomView) {
   if (!state) return 1500
   if (state.room.finale_status === 'completed') return 15000
+  if (state.room.demo_mode) return 900
   if (isSpectating(state, userId, view)) return 4500
   if (state.gameState.round?.status === 'playing') {
     return view === 'dashboard' ? 700 : view === 'tv' ? 900 : 1300
@@ -42,6 +43,12 @@ function pollDelay(state: RoomState | undefined, userId: string, view: RoomView)
 function needsTick(state: RoomState, userId: string, view: RoomView, lastTick: number) {
   const { gameState } = state
   const round = gameState.round
+  if (state.room.demo_mode) {
+    const mission = state.giftState.latest_reward
+    const botChoosing = mission?.status === 'pending' &&
+      state.players.some((player) => player.id === mission.winner_player_id && player.is_bot)
+    return (round?.status === 'playing' || botChoosing) && Date.now() - lastTick >= 900
+  }
   if (round?.status !== 'playing' || isSpectating(state, userId, view)) return false
   const localNow = Date.now()
   const now = localNow + gameState.clockOffset
@@ -135,7 +142,9 @@ export function useRoom(code: string | null, view: RoomView = 'player') {
               const round = current?.gameState.round
               if (current && round && needsTick(current, userId, view, lastTick)) {
                 lastTick = Date.now()
-                const { error: tickError } = await client.rpc('tick_room_game', { p_round_id: round.id })
+                const { error: tickError } = current.room.demo_mode
+                  ? await client.rpc('tick_demo_room', { p_room_id: initialRoom.id })
+                  : await client.rpc('tick_room_game', { p_round_id: round.id })
                 // Read the snapshot even when an automatic progression request failed.
                 if (tickError && active) setError(errorMessage(tickError))
               }

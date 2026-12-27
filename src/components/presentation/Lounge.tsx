@@ -46,6 +46,11 @@ export function Lounge({ room, players, giftState, gameState, now }: LoungeProps
             <h1>Disputa dos extras!</h1>
             <p>{finalists.length} finalistas · {giftState?.gifts.filter((gift) => gift.owner_player_id === null).length} presentes</p>
           </>
+        ) : room?.demo_mode && !gameState?.round ? (
+          <>
+            <h1>Ready to play?</h1>
+            <p>Gire a roleta e recupere os presentes!</p>
+          </>
         ) : drawn ? (
           <>
             <h1>{secretReward ? 'Missão secreta' : reward ? rewards[reward.reward_type].title : 'Presentes recuperados!'}</h1>
@@ -64,11 +69,11 @@ export function Lounge({ room, players, giftState, gameState, now }: LoungeProps
           <a href={invitationUrl.href} target="_blank" rel="noreferrer" aria-label="Abrir convite">
             <QRCodeSVG value={invitationUrl.href} level="M" marginSize={2} title="Escaneie para entrar no jogo" />
           </a>
-        ) : <span>{drawn ? "Jogo em andamento" : "QR code"}</span>}
+        ) : <span>{room?.demo_mode ? "Solo Demo" : drawn ? "Jogo em andamento" : "QR code"}</span>}
       </div>
       <div className="lounge__players">
         <div className="lounge__player lounge__player--host">
-          <Character character={hostCharacter} photo={room?.host_photo ?? ''} />
+          <Character character={hostCharacter} photo={room?.host_photo ?? ''} illustrated={room?.demo_mode} />
           <span>Host</span>
         </div>
         {players.map((player) => {
@@ -78,7 +83,7 @@ export function Lounge({ room, players, giftState, gameState, now }: LoungeProps
 
           return (
             <div className="lounge__player" key={player.id}>
-              <Character character={getPlayerCharacter(player.character_id)} photo={player.photo} />
+              <Character character={getPlayerCharacter(player.character_id)} photo={player.photo} illustrated={player.illustrated_avatar} />
               <span>
                 {player.name}
                 {wins > 0 && <b className="lounge__stars" aria-label={`${wins} vitórias`}> {'★'.repeat(wins)}</b>}
@@ -98,7 +103,7 @@ export function Lounge({ room, players, giftState, gameState, now }: LoungeProps
         ? <FinaleShow players={players} gameState={gameState} giftState={giftState} />
         : bonus && !bonusStarted
           ? gameState && giftState && <BonusIntro players={players} gameState={gameState} giftState={giftState} />
-          : drawn && gameState && !gameState.round
+          : drawn && gameState && !gameState.round && !room?.demo_mode
             ? <section className="game-show"><p className="game-show__eyebrow">Let's play!</p><h2>Recuperem seus presentes!</h2><p>Vocês receberam um Gift provisório. Disputem os seis minigames, ganhem estrelas e recebam missões que podem mudar os presentes de mão.</p><p>Olhem para a TV e sigam as instruções no celular. Se sobrarem presentes, os melhores colocados disputarão os extras no final.</p></section>
             : gameState && <GameShow gameState={gameState} players={bonus ? bonusPlayers : players} now={now} />}
       {invitationUrl && !phoneReady && <p className="lounge__notice">Link local de teste. Use o endereço oficial HTTPS nos celulares.</p>}

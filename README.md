@@ -2,7 +2,7 @@
 
 **An interactive, real-time Christmas party game. One shared TV, phones as controllers and real presents at stake.**
 
-[Play the live game](https://benson-on-xmas.vercel.app) · [Preview the TV experience](https://benson-on-xmas.vercel.app/room/preview) · [Preview character creation](https://benson-on-xmas.vercel.app/join/preview)
+[Try the one-minute solo demo](https://benson-on-xmas.vercel.app/demo) · [Create a multiplayer game](https://benson-on-xmas.vercel.app/host) · [Preview the TV experience](https://benson-on-xmas.vercel.app/room/preview) · [Preview character creation](https://benson-on-xmas.vercel.app/join/preview)
 
 ![Benson ON Xmas illustrated Christmas lounge, with a record player, fireplace and decorated Christmas tree](src/assets/characters/lounge.png)
 
@@ -15,6 +15,12 @@ Benson ON Xmas began as an idea for our Christmas Eve celebration on 24 December
 The story is simple. A mischievous green Christmas villain has taken control of all the presents, and the guests have to win them back. A shared TV acts as the stage, while each player's smartphone becomes their personal controller. Guests create their own festive character with a selfie, compete in a series of minigames and unlock missions that can change who takes each numbered gift home.
 
 What started as a personal creative project became an opportunity to explore frontend development, real-time multiplayer, game design and the relationship between a React interface and a database-backed application.
+
+## Try it yourself
+
+Open the [solo demo](https://benson-on-xmas.vercel.app/demo), choose one to four automated opponents and play a quick round of Mystery Number. The TV and player controller appear side by side, with illustrated avatars, virtual gifts, live scoring and a Gift Swap mission. No sign-up form, camera or second device is required.
+
+The demo uses its own Supabase room and the same authoritative scoring and gift rules as a live party. Bots generate independent guesses on the server and can win the round. The full multiplayer mode supports all six minigames.
 
 ## The experience
 
@@ -116,7 +122,7 @@ npm run dev
 ### Configure your own Supabase project
 
 1. Create a Supabase project and enable anonymous sign-ins in Authentication.
-2. Run the SQL migrations in the [supabase/](supabase/) directory in numerical order, from 001 through 021.
+2. Run the SQL migrations in the [supabase/](supabase/) directory in numerical order, from 001 through 022.
 3. Copy [.env.example](.env.example) to `.env.local` and fill in the project URL and publishable key. Set `VITE_PUBLIC_GAME_URL` to your deployment's HTTPS address for mobile invitations.
 4. Restart the Vite development server.
 

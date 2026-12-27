@@ -58,6 +58,7 @@ export function HostPage() {
 
   return (
     <main className="panel host-setup">
+      <Link className="panel__back" to="/">← Home</Link>
       <p className="panel__eyebrow">The Great Christmas Heist · Host Dashboard</p>
       <h1>Benson ON Xmas</h1>
       <div className="panel__actions">

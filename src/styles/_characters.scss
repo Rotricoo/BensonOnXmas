@@ -140,3 +140,38 @@
     border-color: $cream;
   }
 }
+
+// Illustrated faces are used by demo players who do not need a selfie.
+.character__illustrated-face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: #f3c397;
+
+  i {
+    position: absolute;
+    top: 38%;
+    left: 28%;
+    width: 12%;
+    height: 15%;
+    border-radius: 50%;
+    background: $brown;
+  }
+
+  i + i { left: 60%; }
+
+  b {
+    position: absolute;
+    top: 63%;
+    left: 37%;
+    width: 26%;
+    height: 15%;
+    background: #8d3734;
+    border-radius: 15% 15% 50% 50%;
+  }
+}
+
+.character--elf .character__illustrated-face { background: #d99a70; }
+.character--gingerbread .character__illustrated-face { background: #c78048; }
+.character--mrs-claus .character__illustrated-face { background: #f1c6a4; }
+.character--monster .character__illustrated-face { background: #85a557; }
